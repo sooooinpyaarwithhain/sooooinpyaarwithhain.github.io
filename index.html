@@ -308,6 +308,19 @@
   .pola-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
   .pola figcaption { font-family: var(--display); font-style: italic; text-align: center; padding: 11px 6px 15px; color: #6e2230; font-size: clamp(0.82rem, 2.6vw, 0.98rem); line-height: 1.3; }
   @keyframes polaFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .photo-car-wrap { position: relative; max-width: 760px; margin: 30px auto 0; padding: 0 6px; }
+  .photo-car { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 6px 2px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .photo-car::-webkit-scrollbar { display: none; }
+  .pc-slide { flex: 0 0 auto; width: calc((100% - 32px) / 3); scroll-snap-align: start; cursor: pointer; }
+  .pc-slide img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 22%; display: block; border-radius: 8px; box-shadow: 0 10px 24px rgba(60,20,30,0.2); transition: transform .25s, box-shadow .25s; }
+  .pc-slide:hover img, .pc-slide:focus-visible img { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(60,20,30,0.32); outline: none; }
+  .pc-arrow { position: absolute; top: calc(50% - 10px); transform: translateY(-50%); z-index: 4; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(251,244,230,0.94); color: var(--maroon); font-family: var(--display); font-size: 1.5rem; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(61,10,22,0.15); transition: background .2s, color .2s; }
+  .pc-arrow:hover { background: var(--maroon); color: var(--ivory); }
+  .pc-prev { left: -8px; } .pc-next { right: -8px; }
+  .pc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .pc-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(90,16,32,0.25); cursor: pointer; transition: width .25s, background .25s; }
+  .pc-dots button.active { background: var(--maroon); width: 22px; border-radius: 999px; }
+  .pc-hint { text-align: center; font-family: var(--body); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-lo); margin-top: 12px; }
   .evgrid { display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 7vh, 76px); max-width: 540px; margin: 16px auto 0; padding: 6px 2px; }
   .evcard { margin: 0; width: min(500px, 90vw); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 46px rgba(60,20,30,0.24); background: #fff; }
   .evcard img { width: 100%; height: auto; display: block; }
@@ -348,7 +361,9 @@
 
   @media (max-width: 560px) {
     .timeline { height: clamp(1620px, 430vw, 2150px); }
-    .car-arrow { display: none; }
+    .car-arrow, .pc-arrow { display: none; }
+    .pc-slide { width: calc((100% - 24px) / 3); }
+    .photo-car { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, .hero-inner > *, .reveal.in { animation: none !important; }
@@ -610,9 +625,9 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
       <figure class="pola" style="--r:-2deg;--d:1.4s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g3.jpg" alt="" loading="lazy"></div></div></figure>
       <figure class="pola" style="--r:4deg;--d:.35s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g4.jpg" alt="" loading="lazy"></div></div></figure>
       <figure class="pola" style="--r:-3deg;--d:1.1s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g5.jpg" alt="" loading="lazy"></div></div></figure>
-      <figure class="pola" style="--r:5deg;--d:2s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g6.jpg" alt="" loading="lazy"></div></div></figure>
-      <figure class="pola" style="--r:-4deg;--d:.5s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g7.jpg" alt="" loading="lazy"></div></div></figure>
+      <figure class="pola" style="--r:2deg;--d:2s"><div class="pola-inner"><div class="pola-img"><img src="assets/gallery/g6.jpg" alt="" loading="lazy"></div></div></figure>
     </div>
+    <div class="photo-car-wrap"><button class="pc-arrow pc-prev" aria-label="Previous">&#8249;</button><div class="photo-car" id="photoCar"><div class="pc-slide"><img src="assets/gallery/c1.jpg" alt="" loading="lazy"></div><div class="pc-slide"><img src="assets/gallery/c2.jpg" alt="" loading="lazy"></div><div class="pc-slide"><img src="assets/gallery/c3.jpg" alt="" loading="lazy"></div><div class="pc-slide"><img src="assets/gallery/c4.jpg" alt="" loading="lazy"></div><div class="pc-slide"><img src="assets/gallery/c5.jpg" alt="" loading="lazy"></div><div class="pc-slide"><img src="assets/gallery/c6.jpg" alt="" loading="lazy"></div></div><button class="pc-arrow pc-next" aria-label="Next">&#8250;</button><div class="pc-dots" id="pcDots"></div><div class="pc-hint" data-en="Swipe for more" data-te="మరిన్ని చూడండి">Swipe for more &#8596;</div></div>
   </section>
 
   <section class="block reveal schedule">
@@ -943,11 +958,32 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     document.body.classList.add("lb-open");
   }
   var lbScrollY = 0;
-  document.querySelectorAll(".pola").forEach(function (c) { var im = c.querySelector("img"); if (!im) return; c.setAttribute("tabindex", "0"); c.setAttribute("role", "button"); c.addEventListener("click", function () { openLb(im); }); c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(im); } }); });
+  document.querySelectorAll(".pola, .pc-slide").forEach(function (c) { var im = c.querySelector("img"); if (!im) return; c.setAttribute("tabindex", "0"); c.setAttribute("role", "button"); c.addEventListener("click", function () { openLb(im); }); c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(im); } }); });
   function closeLb() { lb.classList.remove("open"); document.body.classList.remove("lb-open"); document.body.style.top = ""; window.scrollTo(0, lbScrollY); }
   document.getElementById("lbClose").addEventListener("click", closeLb);
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
+  /* ---------- gallery slideshow (carousel) ---------- */
+  (function () {
+    var car = document.getElementById("photoCar"); if (!car) return;
+    var slides = car.querySelectorAll(".pc-slide");
+    var dw = document.getElementById("pcDots");
+    function step() { return slides.length > 1 ? (slides[1].offsetLeft - slides[0].offsetLeft) : car.clientWidth; }
+    function maxIdx() { return Math.max(0, Math.round((car.scrollWidth - car.clientWidth) / Math.max(1, step()))); }
+    function go(i) { car.scrollTo({ left: Math.max(0, Math.min(i, maxIdx())) * step(), behavior: "smooth" }); }
+    function activeIdx() { return Math.min(Math.round(car.scrollLeft / Math.max(1, step())), maxIdx()); }
+    // one dot per reachable scroll position
+    for (var i = 0; i <= maxIdx(); i++) { (function (k) { var b = document.createElement("button"); if (k === 0) b.className = "active"; b.setAttribute("aria-label", "Go to photo " + (k + 1)); b.addEventListener("click", function () { go(k); }); dw.appendChild(b); })(i); }
+    var dots = dw.children;
+    var ticking = false;
+    car.addEventListener("scroll", function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { var a = activeIdx(); for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("active", i === a); ticking = false; }); });
+    var prev = document.querySelector(".pc-prev"), next = document.querySelector(".pc-next");
+    if (prev) prev.addEventListener("click", function () { go(activeIdx() - 1); });
+    if (next) next.addEventListener("click", function () { go(activeIdx() + 1); });
+    var auto = setInterval(function () { if (document.hidden) return; var a = activeIdx(); go(a >= maxIdx() ? 0 : a + 1); }, 4500);
+    car.addEventListener("pointerdown", function () { clearInterval(auto); });
+  })();
 
   /* gallery carousel removed… now a floating polaroid wall */
 
