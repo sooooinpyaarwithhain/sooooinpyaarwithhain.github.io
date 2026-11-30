@@ -328,11 +328,14 @@
   .film-card:hover .film-poster, .film-card:focus-visible .film-poster { transform: scale(1.045); filter: brightness(.82); }
   .film-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(40,10,18,0.5), rgba(40,10,18,0.04) 55%); pointer-events: none; }
   .film-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .film-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 80px; height: 80px; border-radius: 50%; background: rgba(90,16,32,0.74); border: 2px solid var(--gold-hi); display: grid; place-items: center; transition: transform .25s, background .25s; box-shadow: 0 8px 22px rgba(0,0,0,0.3); }
+  .film-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; width: 80px; height: 80px; border-radius: 50%; background: rgba(90,16,32,0.74); border: 2px solid var(--gold-hi); display: grid; place-items: center; transition: transform .25s, background .25s; box-shadow: 0 8px 22px rgba(0,0,0,0.3); z-index: 3; }
   .film-card:hover .film-play, .film-card:focus-visible .film-play { transform: translate(-50%, -50%) scale(1.09); background: var(--maroon); }
   .film-play::before { content: ""; border-left: 24px solid var(--gold-hi); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 7px; }
   .film-card video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
   .film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 2; opacity: 0; transition: opacity .35s ease; }
+  .film-end { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  .film-card.ended .film-end { opacity: 1; }
+  .film-card.ended .film-video { opacity: 0; }
   .film-card.playing .film-video { opacity: 1; }
   .film-card.playing .film-poster { opacity: 0; }
   .film-card.loading .film-play, .film-card.playing .film-play { display: none; }
@@ -667,6 +670,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     <div class="film-wrap">
       <div class="film-card" id="filmCard" role="button" tabindex="0" aria-label="Play our pre-wedding film">
         <img class="film-poster" src="assets/media/img-3.jpg" alt="" loading="lazy">
+        <img class="film-end" src="assets/media/img-4.jpg" alt="" loading="lazy">
         <span class="film-play" aria-hidden="true"></span>
         <div class="film-loading"><span class="film-spin"></span><span class="film-msg">Loading your film…</span></div>
       </div>
@@ -1188,25 +1192,33 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
   /* ---------- pre-wedding film (click to load) ---------- */
   (function () {
     var card = document.getElementById("filmCard"); if (!card) return;
-    var played = false;
+    var v = null;
     function stopSiteMusic() {
       try { if (typeof setMusic === "function") setMusic(false); } catch (e) {}
       var _bgm = document.getElementById("bgm"); if (_bgm) { try { _bgm.pause(); _bgm.muted = true; } catch (e) {} }
     }
     function play() {
-      if (played) return; played = true;
+      if (v) {
+        if (card.classList.contains("ended")) {
+          stopSiteMusic(); card.classList.remove("ended"); card.classList.add("playing");
+          try { v.currentTime = 0; } catch (e) {}
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        }
+        return;
+      }
       stopSiteMusic();
       card.classList.add("loading");
-      var v = document.createElement("video");
+      v = document.createElement("video");
       v.className = "film-video";
       v.src = "assets/media/film.mp4";
       v.controls = true; v.autoplay = true; v.setAttribute("playsinline", ""); v.playsInline = true; v.preload = "auto";
       v.addEventListener("play", stopSiteMusic);
-      function reveal() { card.classList.remove("loading"); card.classList.add("playing"); }
+      function reveal() { card.classList.remove("loading"); card.classList.remove("ended"); card.classList.add("playing"); }
       v.addEventListener("playing", reveal);
       v.addEventListener("loadeddata", reveal);
+      v.addEventListener("ended", function () { card.classList.remove("playing"); card.classList.add("ended"); });
       card.appendChild(v);
-      card.style.cursor = "default"; card.removeAttribute("role"); card.removeAttribute("tabindex");
+      card.style.cursor = "pointer"; card.removeAttribute("role"); card.removeAttribute("tabindex");
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     card.addEventListener("click", play);
