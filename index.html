@@ -1155,12 +1155,16 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     var played = false;
     function play() {
       if (played) return; played = true;
-      try { if (typeof setMusic === "function") setMusic(false); } catch (e) {}
-      var _bgm = document.getElementById("bgm"); if (_bgm) { try { _bgm.pause(); _bgm.muted = true; } catch (e) {} }
+      function stopSiteMusic() {
+        try { if (typeof setMusic === "function") setMusic(false); } catch (e) {}
+        var _bgm = document.getElementById("bgm"); if (_bgm) { try { _bgm.pause(); _bgm.muted = true; } catch (e) {} }
+      }
       var v = document.createElement("video");
       v.src = "assets/media/film.mp4";
       v.controls = true; v.autoplay = true; v.setAttribute("playsinline", ""); v.playsInline = true; v.preload = "auto";
+      v.addEventListener("play", stopSiteMusic);
       card.innerHTML = ""; card.appendChild(v); card.style.cursor = "default"; card.removeAttribute("role"); card.removeAttribute("tabindex");
+      stopSiteMusic();
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     card.addEventListener("click", play);
