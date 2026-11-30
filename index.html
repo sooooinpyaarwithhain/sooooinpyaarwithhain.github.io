@@ -332,6 +332,30 @@
   .film-card:hover .film-play, .film-card:focus-visible .film-play { transform: translate(-50%, -50%) scale(1.09); background: var(--maroon); }
   .film-play::before { content: ""; border-left: 24px solid var(--gold-hi); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 7px; }
   .film-card video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .hl-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; font-family: var(--body); }
+  body.locked .hl-fab { display: none; }
+  .hl-card { width: 240px; max-width: calc(100vw - 32px); background: var(--maroon-deep); border: 1px solid var(--gold); border-radius: 13px; box-shadow: 0 14px 38px rgba(0,0,0,0.42); overflow: hidden; animation: hlIn .45s ease both; }
+  .hl-fab.min .hl-card { display: none; }
+  .hl-fab:not(.min) .hl-pill { display: none; }
+  .hl-top { display: flex; align-items: center; justify-content: space-between; padding: 7px 11px; background: var(--gold-foil); }
+  .hl-ttl { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #4a0e1c; }
+  .hl-min { background: none; border: 0; color: #4a0e1c; font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .hl-row { display: flex; align-items: center; gap: 10px; padding: 10px 11px; text-decoration: none; color: var(--ivory); border-top: 1px solid rgba(201,162,75,0.22); transition: background 0.2s; }
+  .hl-row:hover { background: rgba(201,162,75,0.12); }
+  .hl-ic { flex: none; font-size: 1.05rem; width: 32px; height: 32px; display: grid; place-items: center; background: rgba(0,0,0,0.3); border: 1px solid rgba(201,162,75,0.4); border-radius: 9px; }
+  .hl-tx { flex: 1; display: flex; flex-direction: column; line-height: 1.24; }
+  .hl-tx b { font-family: var(--display); font-size: 0.86rem; color: #fff; }
+  .hl-tx small { font-size: 0.64rem; color: var(--gold-hi); opacity: 0.82; }
+  .hl-go { color: var(--gold-hi); font-size: 0.74rem; }
+  .hl-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--maroon); color: var(--gold-hi); border: 1px solid var(--gold); border-radius: 999px; padding: 10px 15px; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.32); animation: hlPulse 2.6s ease-in-out infinite; }
+  @keyframes hlPulse { 0%,100% { box-shadow: 0 8px 22px rgba(0,0,0,0.32); } 50% { box-shadow: 0 8px 27px rgba(201,162,75,0.55); } }
+  @keyframes hlIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+  .evcard { position: relative; }
+  .ev-chip { position: absolute; top: 12px; right: 12px; z-index: 3; font-family: var(--body); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,0.28); }
+  .ev-chip.done { background: rgba(246,239,225,0.93); color: var(--ink-soft); border: 1px solid rgba(90,16,32,0.18); }
+  .ev-chip.up { background: var(--maroon); color: var(--gold-hi); border: 1px solid var(--gold); }
+  .evitem.ev-done .evcard { filter: saturate(0.72) brightness(0.94); box-shadow: 0 10px 28px rgba(60,20,30,0.15), 0 0 0 1px rgba(90,16,32,0.2); }
+  .evitem.ev-up .evcard { box-shadow: 0 18px 46px rgba(60,20,30,0.24), 0 0 0 2px var(--gold); }
   .evgrid { display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 7vh, 76px); max-width: 540px; margin: 16px auto 0; padding: 6px 2px; }
   .evcard { margin: 0; width: min(500px, 90vw); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 46px rgba(60,20,30,0.24); background: #fff; }
   .evcard img { width: 100%; height: auto; display: block; }
@@ -566,6 +590,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
 
 <!-- GATE: maroon + muggu, light the fuse -->
 <a id="liveBanner" class="live-banner" href="https://www.youtube.com/live/kGUJPpamjg8?si=GbeEp_Z43ceQF0_t" target="_blank" rel="noopener"><span class="live-badge" id="liveBadge"></span><span class="live-text"></span><span class="live-arrow">&#8594;</span></a>
+<div class="hl-fab" id="hlFab"><div class="hl-card"><div class="hl-top"><span class="hl-ttl">&#10024; Highlights</span><button class="hl-min" id="hlMin" aria-label="Minimise">&#8211;</button></div><a class="hl-row" href="#film"><span class="hl-ic">&#127909;</span><span class="hl-tx"><b>Pre-wedding Film</b><small>Our story, before the big day</small></span><span class="hl-go">&#9654;</span></a><a class="hl-row" href="https://www.youtube.com/live/kGUJPpamjg8?si=GbeEp_Z43ceQF0_t" target="_blank" rel="noopener"><span class="hl-ic">&#127926;</span><span class="hl-tx"><b>Sangeet Telecast</b><small>Relive the live stream</small></span><span class="hl-go">&#9654;</span></a></div><button class="hl-pill" id="hlPill" aria-label="Show highlights"><span>&#10024;</span><span>Highlights</span></button></div>
 <div id="gate" class="maroon">
   <canvas id="gateMuggu" aria-hidden="true"></canvas>
   <div class="twinkle" aria-hidden="true"><i style="top:12%;left:18%;animation-delay:0s"></i><i style="top:20%;left:78%;animation-delay:.6s"></i><i style="top:30%;left:40%;animation-delay:1.2s"></i><i style="top:15%;left:60%;animation-delay:.3s"></i><i style="top:66%;left:24%;animation-delay:.9s"></i><i style="top:72%;left:80%;animation-delay:.2s"></i><i style="top:58%;left:10%;animation-delay:1.5s"></i><i style="top:82%;left:50%;animation-delay:.75s"></i><i style="top:40%;left:88%;animation-delay:1.1s"></i><i style="top:50%;left:6%;animation-delay:.45s"></i><i style="top:26%;left:92%;animation-delay:1.4s"></i><i style="top:88%;left:70%;animation-delay:.55s"></i></div>
@@ -654,12 +679,12 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     <div class="wrap">
       <div class="section-head"><div class="eyebrow" data-en="Five days of celebration" data-te="ఐదు రోజుల వేడుకలు">Five days of celebration</div><h2 data-en="Wedding Events" data-te="వివాహ వేడుకలు">Wedding Events</h2></div>
       <div class="evgrid">
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/sangeeth.jpg" alt="Sangeeth… Saturday 28 November 2026, 7:00 PM, JD Convention, Shamshabad" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Indo-Western / Kurta</div><div class="dl"><b>Women</b> Anything with shine & shimmer ✨</div></div><a class="dir-btn" href="https://maps.app.goo.gl/Ys4YMGVkKDBSwjZS7" target="_blank" rel="noopener">📍 <span>Get Directions</span></a><a class="live-btn" id="live-sangeet" href="https://www.youtube.com/live/kGUJPpamjg8?si=GbeEp_Z43ceQF0_t" target="_blank" rel="noopener">🔴 <span>Watch Live</span></a></div>
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/haldi.jpg" alt="Haldi… Sunday 29 November 2026, 10:00 AM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Powder/light blue kurta</div><div class="dl"><b>Women</b> Powder Blue 🩵</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/mehendi.jpg" alt="Mehendi… Sunday 29 November 2026, 7:00 PM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Everyone</b> Anything colourful! 🌈</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/pelli-koduku.jpg" alt="Pelli Koduku… Wednesday 02 December 2026, Morning, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/pelli-kuthuru.jpg" alt="Pelli Kuthuru… Wednesday 02 December 2026, Morning, Green Terraces, Nagole" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/5aSxGoveaXzy29Db8" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
-      <div class="evitem reveal"><figure class="evcard"><img src="assets/events/wedding.jpg" alt="Wedding… Thursday 03 December 2026, 9:30 AM, GSR Convention, LB Nagar" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Sherwani / Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/pgb8EqyexVpL2JQW7" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div><div class="evitem reveal"><figure class="evcard"><img src="assets/events/vratham.jpg" alt="Vratham… Friday 04 December 2026, 10:00 AM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Everyone</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
+      <div class="evitem reveal" data-when="2026-11-28" data-ev="sangeet"><figure class="evcard"><img src="assets/events/sangeeth.jpg" alt="Sangeeth… Saturday 28 November 2026, 7:00 PM, JD Convention, Shamshabad" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Indo-Western / Kurta</div><div class="dl"><b>Women</b> Anything with shine & shimmer ✨</div></div><a class="dir-btn" href="https://maps.app.goo.gl/Ys4YMGVkKDBSwjZS7" target="_blank" rel="noopener">📍 <span>Get Directions</span></a><a class="live-btn" id="live-sangeet" href="https://www.youtube.com/live/kGUJPpamjg8?si=GbeEp_Z43ceQF0_t" target="_blank" rel="noopener">🔴 <span>Watch Live</span></a></div>
+      <div class="evitem reveal" data-when="2026-11-29" data-ev="haldi"><figure class="evcard"><img src="assets/events/haldi.jpg" alt="Haldi… Sunday 29 November 2026, 10:00 AM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Powder/light blue kurta</div><div class="dl"><b>Women</b> Powder Blue 🩵</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
+      <div class="evitem reveal" data-when="2026-11-29" data-ev="mehendi"><figure class="evcard"><img src="assets/events/mehendi.jpg" alt="Mehendi… Sunday 29 November 2026, 7:00 PM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Everyone</b> Anything colourful! 🌈</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
+      <div class="evitem reveal" data-when="2026-12-02" data-ev="pelli-koduku"><figure class="evcard"><img src="assets/events/pelli-koduku.jpg" alt="Pelli Koduku… Wednesday 02 December 2026, Morning, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
+      <div class="evitem reveal" data-when="2026-12-02" data-ev="pelli-kuthuru"><figure class="evcard"><img src="assets/events/pelli-kuthuru.jpg" alt="Pelli Kuthuru… Wednesday 02 December 2026, Morning, Green Terraces, Nagole" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/5aSxGoveaXzy29Db8" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
+      <div class="evitem reveal" data-when="2026-12-03" data-ev="wedding"><figure class="evcard"><img src="assets/events/wedding.jpg" alt="Wedding… Thursday 03 December 2026, 9:30 AM, GSR Convention, LB Nagar" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Men</b> Sherwani / Kurta Pyjama</div><div class="dl"><b>Women</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/pgb8EqyexVpL2JQW7" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div><div class="evitem reveal" data-when="2026-12-04" data-ev="vratham"><figure class="evcard"><img src="assets/events/vratham.jpg" alt="Vratham… Friday 04 December 2026, 10:00 AM, SMR SM Vinay Casa Carino, Bandlaguda Jagir" loading="lazy"></figure><div class="dress"><div class="dress-h">Dress Code</div><div class="dl"><b>Everyone</b> Traditional Attire</div></div><a class="dir-btn" href="https://maps.app.goo.gl/p4vNce2MquNiVoPKA" target="_blank" rel="noopener">📍 <span>Get Directions</span></a></div>
     </div>
 <div class="actions">
         <a class="act" id="calBtn" download="sonaal-haindhavi-events.ics" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><span data-en="Add to calendar" data-te="క్యాలెండర్‌లో చేర్చండి">Add to calendar</span></a>
@@ -1142,7 +1167,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
       if (!show) return;
       if (mode === "live") { banner.href = pick.link; banner.target = "_blank"; badge.innerHTML = '<span class="live-dot"></span>LIVE'; badge.className = "live-badge is-live"; txt.innerHTML = "Watch the " + pick.name + " <b>now</b>"; }
       else if (mode === "teaser") { banner.href = pick.link; banner.target = "_blank"; badge.innerHTML = "SOON"; badge.className = "live-badge is-soon"; txt.innerHTML = pick.name + " goes <b>LIVE</b> at " + pick.at + " today"; }
-      else { banner.href = "#film"; banner.target = "_self"; badge.innerHTML = "FILM"; badge.className = "live-badge is-replay"; txt.innerHTML = "Our pre-wedding film is here \u2014 <b>watch now</b>"; }
+      else { banner.href = "#film"; banner.target = "_self"; badge.innerHTML = "FILM"; badge.className = "live-badge is-replay"; txt.innerHTML = "Our pre-wedding film is here \u2013 <b>watch now</b>"; }
     }
     upd();
     setInterval(upd, 2000);
@@ -1169,6 +1194,34 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     }
     card.addEventListener("click", play);
     card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+  })();
+
+  /* ---------- event cards: completed vs upcoming ---------- */
+  (function () {
+    var now = Date.now();
+    var COL = { sangeet: ["#f5ecd8", "#5a1020", "rgba(90,16,32,0.35)"], haldi: ["#236b5d", "#fff4df", "rgba(255,255,255,0.32)"], mehendi: ["#3f6b2e", "#fdf1cf", "rgba(255,255,255,0.32)"], "pelli-koduku": ["#2e4636", "#ecd38c", "rgba(236,211,140,0.42)"], "pelli-kuthuru": ["#8a2d3f", "#ffe9ec", "rgba(255,255,255,0.32)"], wedding: ["#5a1020", "#ecd38c", "rgba(236,211,140,0.42)"], vratham: ["#7a5a1e", "#fff4df", "rgba(255,255,255,0.32)"] };
+    var items = document.querySelectorAll(".evitem[data-when]");
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var end = Date.parse(it.getAttribute("data-when") + "T23:59:59+05:30");
+      var done = now > end;
+      it.classList.add(done ? "ev-done" : "ev-up");
+      var card = it.querySelector(".evcard"); if (!card) continue;
+      var chip = document.createElement("span");
+      chip.className = "ev-chip " + (done ? "done" : "up");
+      chip.innerHTML = done ? "\u2713 Celebrated" : "Upcoming";
+      if (done) { var c = COL[it.getAttribute("data-ev")]; if (c) { chip.style.background = c[0]; chip.style.color = c[1]; chip.style.borderColor = c[2] || "rgba(255,255,255,0.28)"; } }
+      card.appendChild(chip);
+    }
+  })();
+
+  /* ---------- floating Highlights widget ---------- */
+  (function () {
+    var fab = document.getElementById("hlFab"); if (!fab) return;
+    var min = document.getElementById("hlMin"), pill = document.getElementById("hlPill");
+    if (window.innerWidth < 600) fab.classList.add("min");
+    if (min) min.addEventListener("click", function () { fab.classList.add("min"); });
+    if (pill) pill.addEventListener("click", function () { fab.classList.remove("min"); });
   })();
 
   /* ---------- hero sparkles + parallax + gate trail ---------- */
