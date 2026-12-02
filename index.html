@@ -145,6 +145,12 @@
   .date-line { font-family: var(--display); font-size: clamp(1.05rem, 4.5vw, 1.35rem); letter-spacing: 0.04em; }
   .hashtag { font-family: var(--body); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: none; color: #ffe3ad; border: 1px solid rgba(236,211,140,0.75); border-radius: 999px; padding: 9px 24px; -webkit-appearance: none; appearance: none; cursor: pointer; text-shadow: 0 0 11px rgba(255,200,110,0.55); overflow: hidden; }
   .hashtag b { font-weight: 800; color: #fff4d2; }
+  .hero-social { position: absolute; left: 50%; top: 83%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 11px; }
+  .hero-social .hero-tag { position: static; left: auto; top: auto; transform: none; }
+  .hero-social .hero-tag:hover, .hero-social .hero-tag:focus-visible { transform: translateY(-1px); }
+  .hero-ig { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(40,14,22,0.34); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); border: 1px solid rgba(236,211,140,0.75); color: #ffe3ad; box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.1); transition: transform 0.2s, color 0.2s, box-shadow 0.2s; }
+  .hero-ig svg { width: 21px; height: 21px; }
+  .hero-ig:hover, .hero-ig:focus-visible { transform: translateY(-2px); color: #fff4d2; box-shadow: 0 8px 24px rgba(0,0,0,0.38), 0 0 16px rgba(255,205,120,0.4); outline: none; }
   .hashtag .hcopied { display: none; }
   .hashtag.copied .htxt { display: none; }
   .hashtag.copied .hcopied { display: inline; color: #ffe9a8; }
@@ -295,6 +301,9 @@
   footer .upcoming { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
   footer .contact { margin-top: 14px; font-size: 0.95rem; color: var(--ink-soft); }
   footer .contact a { color: var(--maroon); text-decoration: none; border-bottom: 1px solid rgba(90,16,32,0.3); }
+  .ig-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-family: var(--body); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.02em; color: var(--maroon); text-decoration: none; padding: 9px 18px; border: 1px solid rgba(201,162,75,0.55); border-radius: 999px; transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s; }
+  .ig-link:hover, .ig-link:focus-visible { background: var(--gold-foil); color: #4a0e1c; border-color: transparent; transform: translateY(-2px); outline: none; }
+  .ig-ic { width: 20px; height: 20px; flex: none; }
 
   .preview-tag { position: fixed; top: 12px; right: 12px; z-index: 95; background: rgba(61,10,22,0.9); color: var(--gold-hi); border-radius: 999px; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 11px; border: 1px solid rgba(201,162,75,0.5); backdrop-filter: blur(4px); }
 
@@ -638,7 +647,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     <div class="occasion-main" data-en="The Wedding of" data-te="వివాహం">The Wedding of</div>
     <div class="names-wrap"><svg class="names-svg" viewBox="-50 0 780 300" aria-label="Sonaal & Haindhavi"><defs><linearGradient id="ngrad" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fdecb3"/><stop offset="0.55" stop-color="#e9c764"/><stop offset="1" stop-color="#d9ad49"/></linearGradient></defs><g font-family="wfAllura, cursive" text-anchor="middle"><text class="nm nm-l" x="340" y="118" font-size="140" fill="url(#ngrad)">Sonaal</text><text class="nm nm-amp" x="340" y="172" font-size="52" fill="#ecd38c">&amp;</text><text class="nm nm-r" x="340" y="268" font-size="140" fill="url(#ngrad)">Haindhavi</text></g></svg><canvas class="name-spark" id="spark-hero" aria-hidden="true"></canvas></div>
   </div>
-  <button class="hashtag hero-tag" id="heroHash" type="button" aria-label="Copy hashtag"><span class="htxt">#<b>Soooo</b>InPyaarWith<b>Hain</b></span><span class="hcopied">Copied! ✓</span></button>
+  <div class="hero-social"><button class="hashtag hero-tag" id="heroHash" type="button" aria-label="Copy hashtag"><span class="htxt">#<b>Soooo</b>InPyaarWith<b>Hain</b></span><span class="hcopied">Copied! ✓</span></button><a class="hero-ig" href="https://www.instagram.com/sooooinpyaarwithhain" target="_blank" rel="noopener" aria-label="Follow us on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></div>
   <a class="scroll-hint" id="scrollHint" href="#invitation" aria-label="Scroll down for more"><span class="sh-label" data-en="There's more below" data-te="క్రింద ఇంకా ఉంది">There's more below</span><span class="sh-mouse" aria-hidden="true"></span><svg class="sh-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/></svg></a>
 </header>
 
@@ -740,6 +749,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
   <p class="bless" data-en="With love and gratitude, we thank you for being part of our journey." data-te="With love and gratitude, we thank you for being part of our journey.">With love and gratitude, we thank you for being part of our journey.</p>
   <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
   <p class="tag-foot">#SooooInPyaarWithHain</p>
+  <a class="ig-link" href="https://www.instagram.com/sooooinpyaarwithhain" target="_blank" rel="noopener" aria-label="Follow us on Instagram"><svg class="ig-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@sooooinpyaarwithhain</span></a>
 </footer>
 
 
