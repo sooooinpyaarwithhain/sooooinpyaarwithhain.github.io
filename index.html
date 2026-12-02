@@ -1255,7 +1255,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
       var card = it.querySelector(".evcard"); if (!card) continue;
       var chip = document.createElement("span");
       chip.className = "ev-chip " + state;
-      chip.innerHTML = state === "done" ? "\u2713 Celebrated" : state === "today" ? "\u2726 Celebrating Today" : "Upcoming";
+      chip.innerHTML = state === "done" ? "\u2713 Celebrated" : state === "today" ? "\u2726 Celebrating" : "Upcoming";
       if (state === "done") { var c = COL[it.getAttribute("data-ev")]; if (c) { chip.style.background = c[0]; chip.style.color = c[1]; chip.style.borderColor = c[2] || "rgba(255,255,255,0.28)"; } }
       card.appendChild(chip);
     }
