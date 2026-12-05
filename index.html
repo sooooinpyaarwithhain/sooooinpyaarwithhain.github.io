@@ -672,7 +672,7 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
     <p class="invite-text">Your presence would make this occasion all the more memorable, as we celebrate a love that brought us together and a future we can't wait to share.</p>
     <p class="invite-text invite-close">With love, laughter, and blessings… forever begins here.</p></div>
   </section><div class="block-divider" aria-hidden="true"><span class="ln"></span><span class="dia"></span><span class="ln"></span></div><section class="countdown reveal">
-  <div class="eyebrow" data-en="Counting down to forever" data-te="శాశ్వతం వైపు లెక్కింపు">Counting down to forever</div>
+  <div class="eyebrow" data-en="Forever, and counting" data-te="శాశ్వతం, లెక్కిస్తూనే">Forever, and counting</div>
   <div class="cd-grid locked" id="cd" role="button" tabindex="0" aria-label="Reveal the countdown">
     <div class="cd-unit"><span class="num ringwrap" data-u="d"><img class="ringpic" src="assets/media/bg-3.png" alt="bride ring" /></span><span class="lbl" data-en="Days" data-te="రోజులు">Days</span></div>
     <div class="cd-unit"><span class="num reel" data-u="h"><span class="reelstrip" style="animation-duration:1.4s"><span><svg class="cdheart" viewBox="0 0 32 30" aria-label="S"><path d="M16,28.5 C16,28.5 2.5,20 2.5,10.2 A6.6,6.6 0 0,1 16,7 A6.6,6.6 0 0,1 29.5,10.2 C29.5,20 16,28.5 16,28.5 Z" fill="rgba(236,211,140,0.16)" stroke="#d9ad49" stroke-width="1.7"/><text x="16" y="18.5" text-anchor="middle" font-family="wfMarcellus, serif" font-size="13" fill="#f3d98a">S</text></svg></span><span><svg class="cdheart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16,28.5 C16,28.5 2.5,20 2.5,10.2 A6.6,6.6 0 0,1 16,7 A6.6,6.6 0 0,1 29.5,10.2 C29.5,20 16,28.5 16,28.5 Z" fill="rgba(236,211,140,0.16)" stroke="#d9ad49" stroke-width="1.7"/><text x="16" y="18.5" text-anchor="middle" font-family="wfMarcellus, serif" font-size="13" fill="#f3d98a">S</text></svg></span></span></span><span class="lbl" data-en="Hours" data-te="గంటలు">Hours</span></div>
@@ -1004,11 +1004,11 @@ body.hero-animate .scroll-hint{animation:heroDropC .9s cubic-bezier(.2,.8,.25,1)
   })();
 
   (function () {
-    var target = new Date("2026-12-03T09:30:00").getTime(); var el = {}, revealed = false;
+    var start = new Date("2026-12-03T09:41:00").getTime(); var el = {}, revealed = false;
     var grid = document.getElementById("cd");
     grid.querySelectorAll(".num").forEach(function (n) { el[n.getAttribute("data-u")] = n; });
     function pad(n) { return (n < 10 ? "0" : "") + n; }
-    function upd() { var diff = target - new Date().getTime(); if (diff <= 0) { el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = "00"; return; } el.d.textContent = Math.floor(diff / 86400000); el.h.textContent = pad(Math.floor(diff / 3600000) % 24); el.m.textContent = pad(Math.floor(diff / 60000) % 60); el.s.textContent = pad(Math.floor(diff / 1000) % 60); }
+    function upd() { var diff = new Date().getTime() - start; if (diff <= 0) { el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = "00"; return; } el.d.textContent = Math.floor(diff / 86400000); el.h.textContent = pad(Math.floor(diff / 3600000) % 24); el.m.textContent = pad(Math.floor(diff / 60000) % 60); el.s.textContent = pad(Math.floor(diff / 1000) % 60); }
     function startCount() { upd(); setInterval(upd, 1000); }
     function reveal() {
       if (revealed) return; revealed = true;
